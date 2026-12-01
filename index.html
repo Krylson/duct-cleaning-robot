@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Duct Cleaning Robot</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: an engineering project showcase, one slide
+   IDEA the robot's own printed parts: saturated PLA blue with the pink brush as the one accent
+   PICTURE the robot photo, large, beside the measured step response
+   COLOUR white ground, ink #0e1440, robot blue #1d3fd6, brush pink #e3157f; night #0b1030
+   TYPE Space Grotesk 700 + Inter
+   LAYOUT laptop: title + requirements left, plot right; photos as two columns below. phone: stacked */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0b1030);--ink:light-dark(#0e1440,#eef1ff);--muted:light-dark(#4a5280,#aab2e0);--blue:light-dark(#1d3fd6,#6f8cff);--pink:light-dark(#e3157f,#ff5fae);--panel:light-dark(#f2f4fd,#141a45);--line:light-dark(#d9ddf3,#2a3270)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip;margin:0}
+.band{padding-block:clamp(28px,4vw,56px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+.top{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(24px,4vw,56px);align-items:center}
+h1{font:700 clamp(34px,5vw,52px)/1.05 "Space Grotesk",Inter,sans-serif;letter-spacing:-.02em;margin:0 0 8px}
+.sub{color:var(--muted);margin:0 0 28px;font-size:17px}
+h2{font:700 20px/1.2 "Space Grotesk",Inter,sans-serif;margin:0 0 12px}
+.req{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.req li{display:grid;grid-template-columns:44px minmax(0,1fr);gap:12px;align-items:baseline;padding:14px 0;border-bottom:1px solid var(--line)}
+.req b{font:700 15px "Space Grotesk",sans-serif;color:var(--blue);white-space:nowrap}
+.req span{font-size:17px}
+.req em{font-style:normal;font-weight:600;color:var(--blue);white-space:nowrap}
+figure{margin:0}
+.plot{background:#fff;border:1px solid var(--line);border-radius:10px;padding:clamp(8px,1.5vw,16px)}
+.plot img{display:block;width:100%;height:auto}
+figcaption{font-size:14px;color:var(--muted);margin-top:10px}
+figcaption i{font-style:normal;display:inline-block;width:14px;height:3px;vertical-align:middle;margin:0 6px 2px 0;border-radius:2px}
+.photos{background:var(--blue)}
+.photos .grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(16px,2.5vw,32px)}
+.photos figure{background:var(--bg);border-radius:12px;overflow:hidden}
+.photos img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover}
+.photos figcaption{margin:0;padding:12px 16px 14px;color:var(--ink);font-size:15px}
+.photos figcaption b{font-family:"Space Grotesk",sans-serif}
+.dot{display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--pink);margin-right:8px;vertical-align:1px}
+@media(max-width:760px){.top{grid-template-columns:minmax(0,1fr)}.photos .grid{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body>
+
+<section class="band">
+  <div class="wrap top">
+    <div>
+      <h1>Duct Cleaning Robot</h1>
+      <p class="sub">Prototype, requirements and step-response test.</p>
+      <h2>Requirements</h2>
+      <ul class="req">
+        <li><b>R1</b><span>Shall be <em>Bluetooth</em> connected</span></li>
+        <li><b>R2</b><span>Shall turn <em>90°</em> at a duct bend radius of <em>1 m</em></span></li>
+        <li><b>R3</b><span>Shall drive on a <em>20°</em> incline inside the duct</span></li>
+      </ul>
+    </div>
+    <figure>
+      <div class="plot"><img src="step-response.png" alt="Step response of position: measured robot position closely follows the model, reaching about 0.52 rad at 0.3 s against 0.55 rad for the model" width="1920" height="926"></div>
+      <figcaption><i style="background:#0072bd"></i>Measured robot position follows the <i style="background:#d95319;margin-left:4px"></i>model over the first 0.3 s of the step response.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="band photos">
+  <div class="wrap grid">
+    <figure>
+      <img src="robot.jpg" alt="Blue 3D-printed duct cleaning robot with a pink brush on a geared arm, battery and electronics on the chassis" width="1600" height="1200">
+      <figcaption><span class="dot"></span><b>The robot.</b> 3D-printed chassis with the brush at the front and a spur gear stage.</figcaption>
+    </figure>
+    <figure>
+      <img src="gears.jpg" alt="Close-up of two meshing spur gears with a potentiometer mounted on the output shaft" width="1600" height="1326">
+      <figcaption><span class="dot"></span><b>Gear stage.</b> Close-up of the meshing gears with the potentiometer on the output shaft.</figcaption>
+    </figure>
+  </div>
+</section>
+</body>
+</html>
